@@ -29,3 +29,7 @@
 
 # Keep the hash list clean in diffs.
 manifest/files.sha256 text eol=lf
+
+# Payload must stay byte-exact: every file is hashed in manifest/files.sha256, and a
+# CRLF conversion on checkout would make the manifest fail on a fresh clone.
+payload/** -text

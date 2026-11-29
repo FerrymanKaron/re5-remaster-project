@@ -10,7 +10,7 @@ Ordered by how likely they are to bite you.
    failures; add `-Strict` if you want a missing file to fail. `payload/README.md` lists what
    is absent and where each piece comes from.
 2. **`payload/06-dlss5-feeder/host64/nvngx_dlssnr.dll` (158 MB) is not here at all.** It exceeds
-   GitHub's hard 100 MB per-file limit, and it is NVIDIA's runtime, not this project's - pinning a
+   GitHub's hard 100 MB per-file limit, and it is NVIDIA's runtime, not this project's — pinning a
    driver-version-bound DLL in a repository helps nobody. Fetch it with the feeder host.
 3. **Trainers are not here.** RE5Trainer's readme forbids reproduction and redistribution of the
    binary, so `payload/08-trainers/` was removed before publishing. It is opt-in anyway: the

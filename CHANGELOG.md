@@ -12,6 +12,13 @@ All notable changes to this modpack snapshot. Dates are local (UTC+? as reported
 - `payload/README.md` added: what is absent, why, and how to restore a file locally.
 - Machine-specific ReShade `IntermediateCachePath` values removed; the cache now uses ReShade's
   default location so the configuration is portable between machines.
+  Those three manifest lines record the sanitised hashes; every other file is unchanged from the
+  source install.
+
+### Fixed
+
+- `.gitattributes` now marks `payload/**` as `-text`. Git's `text=auto` was converting line
+  endings on checkout, so a fresh clone failed its own `manifest/files.sha256` for 14 text files.
 
 ### Removed
 
