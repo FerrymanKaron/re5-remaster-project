@@ -1,0 +1,189 @@
+{
+  "name": "Resident Evil 5 Remaster Project",
+  "version": "1.1.0",
+  "captured": "2026-11-28",
+  "description": "Install-ordered snapshot of a working Resident Evil 5 Steam mod stack. Game data is not included. This repository carries only the payload files whose upstream licences permit redistribution; see payload/README.md.",
+  "game": {
+    "title": "Resident Evil 5",
+    "steamAppId": 21690,
+    "steamBuildId": "11465250",
+    "executable": "re5dx9.exe",
+    "executableVersion": "1.0.0.129",
+    "executableSha256": "F6537B57A64696CC0E0BD70BEB4792E970EEA117A0155ED2D21B72A1F88FEAB3",
+    "dataRoot": "nativePC_MT",
+    "defaultInstallPath": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Resident Evil 5"
+  },
+  "payload": {
+    "files": 25,
+    "bytes": 21897594
+  },
+  "upstreamPayload": {
+    "files": 185,
+    "bytes": 1068747566,
+    "note": "Full snapshot as captured. Hashes for every file, including those not bundled here, are in manifest/files.sha256."
+  },
+  "layers": [
+    {
+      "id": "01-asi-loader",
+      "bundled": true,
+      "name": "Ultimate ASI Loader",
+      "author": "ThirteenAG",
+      "version": "PE 1.0.0.0 (release unverified)",
+      "target": ".",
+      "mode": "copy",
+      "enabled": true,
+      "redistributable": true,
+      "source": "https://github.com/ThirteenAG/Ultimate-ASI-Loader",
+      "notes": "dinput8.dll proxy + global.ini (DontLoadFromDllMain=0). Loads RE5Fix.asi, RE5EnhancedMovement.asi and root-level plugins."
+    },
+    {
+      "id": "02-dxvk",
+      "bundled": true,
+      "name": "DXVK",
+      "author": "Philip Rebohle / doitsujin and contributors",
+      "version": "3.1 (x86, gcc 16.2.0)",
+      "target": ".",
+      "mode": "copy",
+      "enabled": true,
+      "redistributable": true,
+      "source": "https://github.com/doitsujin/dxvk",
+      "notes": "d3d8/d3d9/d3d10core/d3d11/dxgi DLLs. No dxvk.conf present. Confirmed loading from Launcher_d3d9.log."
+    },
+    {
+      "id": "03-reshade",
+      "bundled": true,
+      "name": "ReShade + vort shaders + DLSS5_Feed.fx",
+      "author": "crosire (ReShade), vort (shaders), DLSS5 Feeder authors",
+      "version": "ReShade 6.8.0.2156 (32-bit), DLSS5_Feed addon 1.16.0-beta.2",
+      "target": ".",
+      "mode": "copy",
+      "enabled": true,
+      "redistributable": true,
+      "source": "https://reshade.me",
+      "exclude": [
+        "external"
+      ],
+      "notes": "Config + shaders only. ReShade itself is a global Vulkan layer at C:\\ProgramData\\ReShade\\ReShade32.dll and must be installed separately. 'external/ReShadeApps.ini' is outside the game folder and never copied."
+    },
+    {
+      "id": "04-re5fix",
+      "bundled": true,
+      "name": "RE5Fix",
+      "author": "unverified",
+      "version": "unknown build (32,768 bytes)",
+      "target": ".",
+      "mode": "copy",
+      "enabled": true,
+      "redistributable": false,
+      "source": "unverified",
+      "notes": "FOV +25, FPS cap 120, shadowmap 2048, colour filter off, resolution limits off, ultrawide fixes on."
+    },
+    {
+      "id": "05-enhanced-movement",
+      "bundled": true,
+      "name": "ENHANCED MOVEMENT (Remastered Compatible)",
+      "author": "NUTELCIO",
+      "version": "5.0-final (runtime 0.3.37.6.136)",
+      "target": ".",
+      "mode": "copy",
+      "enabled": true,
+      "redistributable": false,
+      "source": "https://www.nexusmods.com/residentevil5/mods/1148",
+      "notes": "ASI + plugins/RE5EnhancedMovement.dll. Ships LAA-patched exe expectations and RE5Fix integration; install after the loader layer."
+    },
+    {
+      "id": "06-dlss5-feeder",
+      "bundled": true,
+      "name": "DLSS 5 Feeder",
+      "author": "DLSS5 Feeder project (see upstream)",
+      "version": "1.16.0-beta.2",
+      "target": ".",
+      "mode": "copy",
+      "enabled": true,
+      "redistributable": false,
+      "source": "unverified",
+      "notes": "dlss5-feed.addon32 + host64/ (host exe, deep-fried-chicken addon, NVIDIA Streamline sl.*, nvngx_dlss.dll, nvngx_dlssnr.dll, 64-bit DXVK dxgi.dll). NVIDIA DLLs are proprietary redistributables."
+    },
+    {
+      "id": "07-xinput",
+      "bundled": true,
+      "name": "Microsoft XInput 1.3",
+      "author": "Microsoft",
+      "version": "9.18.944.0000",
+      "target": ".",
+      "mode": "copy",
+      "enabled": true,
+      "redistributable": true,
+      "source": "DirectX 9 redistributable",
+      "notes": "xinput1_3.dll in the game root so analog input is not intercepted by another proxy."
+    },
+    {
+      "id": "08-trainers",
+      "bundled": false,
+      "name": "Trainers",
+      "author": "Reggiekilla (Thothsjudge); RE5GEUltimateTrainer author unknown",
+      "version": "RE5Trainer 1.4; RE5GEUltimateTrainer 2023-03-04",
+      "target": ".",
+      "mode": "copy",
+      "enabled": false,
+      "redistributable": false,
+      "source": "unverified",
+      "notes": "NOT redistributable: RE5Trainer license forbids reproduction/redistribution. Opt-in profile only. No game files are modified by these; they attach at runtime."
+    },
+    {
+      "id": "09-optional-nexus-mods",
+      "bundled": false,
+      "name": "Nexus character / audio mods (archives + partial extracts)",
+      "author": "multiple (see docs/03-ATTRIBUTION.md)",
+      "version": "mixed",
+      "target": ".",
+      "mode": "manual",
+      "enabled": false,
+      "redistributable": false,
+      "source": "https://www.nexusmods.com/residentevil5",
+      "notes": "Never mass-install. Contains 10 original archives plus partially extracted folders; each mod has its own arc/asset targets and load-order rules."
+    },
+    {
+      "id": "10-audio-overrides",
+      "bundled": false,
+      "name": "Installed BGM overrides",
+      "author": "unknown",
+      "version": "unknown",
+      "target": ".",
+      "mode": "copy",
+      "enabled": true,
+      "redistributable": false,
+      "source": "unverified",
+      "notes": "s_bgm014.sngw, s_bgm020.sngw, s_bgm025.sngw as found installed (mtimes 2026-10-26). Hashes/sizes match neither the staged 'RE5 Around The World' nor 'Modified BGM files' archives, so the source is not proven."
+    }
+  ],
+  "profiles": {
+    "full-stack": [
+      "01-asi-loader",
+      "02-dxvk",
+      "03-reshade",
+      "04-re5fix",
+      "05-enhanced-movement",
+      "06-dlss5-feeder",
+      "07-xinput",
+      "10-audio-overrides"
+    ],
+    "graphics-only": [
+      "01-asi-loader",
+      "02-dxvk",
+      "03-reshade",
+      "04-re5fix",
+      "06-dlss5-feeder",
+      "07-xinput"
+    ],
+    "gameplay-core": [
+      "01-asi-loader",
+      "04-re5fix",
+      "05-enhanced-movement",
+      "07-xinput"
+    ],
+    "trainers": [
+      "08-trainers"
+    ]
+  }
+}

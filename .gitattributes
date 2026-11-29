@@ -1,0 +1,31 @@
+# Default: let Git decide text/binary, normalise text to LF in the repo.
+* text=auto
+
+# PowerShell is happiest with CRLF on Windows.
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+
+# Explicit binary payload types (never diff, never merge).
+*.dll binary
+*.asi binary
+*.addon32 binary
+*.addon64 binary
+*.exe binary
+*.arc binary
+*.sngw binary
+*.spc binary
+*.srd binary
+*.srq binary
+*.mse binary
+*.efl binary
+*.tex binary
+*.mod binary
+*.hkx binary
+*.png binary
+*.7z binary
+*.rar binary
+*.zip binary
+*.dmp binary
+
+# Keep the hash list clean in diffs.
+manifest/files.sha256 text eol=lf

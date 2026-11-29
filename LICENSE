@@ -1,0 +1,38 @@
+MIT License
+
+Copyright (c) 2026 Resident Evil 5 Remaster Project contributors
+
+This license applies ONLY to the original scripts and documentation authored for this
+repository: `README.md`, `CHANGELOG.md`, `docs/**`, `scripts/**`, `manifest/modpack.json`,
+and `manifest/files.sha256` as a compilation.
+
+It does NOT apply to anything under `payload/`. Every file in `payload/` is third-party
+work, remains the property of its author, and is included as a local archival snapshot.
+See `docs/03-ATTRIBUTION.md` for per-component author, source and redistribution status.
+Notably:
+
+  - RE5Trainer.exe / CHANGELOG_RE5Trainer.txt / README_RE5Trainer.txt
+    © Reggiekilla (Thothsjudge) — reproduction and redistribution expressly forbidden.
+  - NVIDIA NGX / Streamline DLLs — NVIDIA proprietary redistributables.
+  - Resident Evil 5 game assets, executables and trademarks — © Capcom.
+  - ReShade — © crosire, under the ReShade upstream license.
+  - DXVK — © Philip Rebohle and contributors, zlib license.
+  - Ultimate ASI Loader — © ThirteenAG, MIT license.
+  - ENHANCED MOVEMENT — © NUTELCIO, see upstream terms.
+  - DLSS 5 Feeder, vort shaders, deep-fried-chicken addon, RE5Fix, character/audio mods —
+    see the mod pages listed in `docs/03-ATTRIBUTION.md`.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the
+covered material, to deal in it without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the covered material.
+
+THE COVERED MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE COVERED
+MATERIAL OR THE USE OR OTHER DEALINGS IN IT.

@@ -1,0 +1,17 @@
+# Local backups written by scripts/Backup-GameFiles.ps1 and Install-Modpack.ps1 -Backup.
+backup/
+
+# Machine-specific scan output.
+manifest/install-scan.json
+docs/scan-*.md
+
+# Vendored binary above GitHub's 100 MB hard limit. Present locally; see
+# docs/04-KNOWN-ISSUES.md and docs/03-ATTRIBUTION.md.
+payload/06-dlss5-feeder/host64/nvngx_dlssnr.dll
+
+# Volatile OS/editor artefacts.
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.partial
